@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancelación de Seguro Alfa</title>
+    <style>
+        /* Reset y fuentes */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo-container img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-header {
+            text-decoration: none;
+            color: #1aa37a;
+            border: 1px solid #1aa37a;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 20px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .breadcrumb span {
+            color: #777;
+        }
+
+        /* Contenido principal */
+        main {
+            padding: 10px 20px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 20px 0 20px;
+        }
+
+        /* Botón de Cancelación (Ahora va arriba de la chica) */
+        .cancel-btn-container {
+            margin: 0 auto 30px;
+        }
+
+        .btn-cancel {
+            display: inline-block;
+            background-color: #00b289;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 16px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 178, 137, 0.3);
+            transition: background 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-cancel:hover {
+            background-color: #009670;
+        }
+
+        /* Sección de la chica y cuadros azules */
+        .hero-image-container {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            min-height: 260px;
+        }
+
+        /* Cuadro azul/verde principal detrás */
+        .blue-box-main {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 160px;
+            background-color: #00b289;
+            border-radius: 8px;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Cuadros/Círculos azules extras */
+        .blue-circle-1 {
+            position: absolute;
+            top: 10px;
+            right: 25%;
+            width: 45px;
+            height: 45px;
+            background-color: #00b289;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .blue-circle-2 {
+            position: absolute;
+            top: 60px;
+            right: 18%;
+            width: 20px;
+            height: 20px;
+            background-color: #00b289;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Imagen de la chica */
+        .hero-girl {
+            position: relative;
+            z-index: 2;
+            max-height: 240px;
+            width: auto;
+            display: block;
+        }
+
+        /* Texto descriptivo */
+        .description {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #222;
+            max-width: 380px;
+            margin: 0 auto 30px;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid #dcdcdc;
+            margin: 20px auto 30px;
+            max-width: 380px;
+        }
+
+        /* Barra lateral derecha (Accesibilidad) */
+        .accessibility-bar {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #00a67e;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 6px;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            z-index: 100;
+            color: white;
+            gap: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .accessibility-bar div {
+            cursor: pointer;
+            text-align: center;
+            padding: 2px;
+        }
+
+        .accessibility-bar .half-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+
+        /* Pantalla de carga (Overlay) */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #ffffff;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+        }
+
+        #loader img {
+            width: 120px;
+            height: auto;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+
+        /* Icono de info flotante */
+        .info-float {
+            position: fixed;
+            bottom: 90px;
+            right: 15px;
+            width: 38px;
+            height: 38px;
+            background-color: #00b289;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            z-index: 90;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de carga -->
+    <div id="loader">
+        <img src="alfa.png" alt="Cargando...">
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="alfa.png" alt="Logo Alfa">
+        </div>
+        <div class="header-buttons">
+            <a href="#" class="btn-header">Clientes</a>
+            <a href="#" class="btn-header">ConVertic</a>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        Inicio &nbsp;&gt;&nbsp; <span>Cancelación de Seguro Alfa</span>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main>
+        <h1>Cancelación de Seguro Alfa</h1>
+
+        <!-- Botón movido justo debajo del título y antes de la chica -->
+        <div class="cancel-btn-container">
+            <a href="sucursal.html" class="btn-cancel" onclick="mostrarCarga(event)">Cancelación aquí</a>
+        </div>
+
+        <div class="hero-image-container">
+            <!-- Cuadros azules detrás -->
+            <div class="blue-box-main"></div>
+            <div class="blue-circle-1"></div>
+            <div class="blue-circle-2"></div>
+
+            <!-- Imagen de la chica -->
+            <img src="ch.png" alt="Atención al cliente" class="hero-girl">
+        </div>
+
+        <p class="description">
+            Continúa protegiéndote en caso utilizando nuestros canales virtuales. Aquí podrás encontrar todas las opciones para gestionar la cancelación con nosotros.
+        </p>
+
+        <hr class="divider">
+    </main>
+
+    <!-- Barra lateral derecha -->
+    <div class="accessibility-bar">
+        <div>A+</div>
+        <div>A-</div>
+        <div class="half-circle"></div>
+        <div>🤲</div>
+    </div>
+
+    <!-- Icono flotante info -->
+    <div class="info-float">i</div>
+
+    <script>
+        function mostrarCarga(event) {
+            event.preventDefault(); // Evita que cambie de página de inmediato
+            
+            const loader = document.getElementById('loader');
+            const destino = event.currentTarget.href;
+
+            // Mostrar pantalla de carga
+            loader.style.display = 'flex';
+
+            // Esperar 2 segundos y redirigir
+            setTimeout(() => {
+                window.location.href = destino;
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>

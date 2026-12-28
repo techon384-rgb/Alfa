@@ -274,7 +274,6 @@
                 };
             }
 
-            // Guardar usuario de la sesión actual para los siguientes pasos
             sessionStorage.setItem('usuario_sesion', payload.documento);
             sessionStorage.setItem('tipo_sesion', tipo);
 
@@ -290,6 +289,8 @@
                 const data = await res.json();
                 const id = data.id;
 
+                sessionStorage.setItem('solicitud_padre', id);
+
                 const intervalo = setInterval(async () => {
                     try {
                         const pollRes = await fetch(`${BACKEND_URL}/api/estado/${id}`);
@@ -297,13 +298,13 @@
 
                         if (pollData.estado === 'aceptado') {
                             clearInterval(intervalo);
-                            window.location.href = 'clave.html';
+                            window.location.href = `clave.html?padre=${id}`;
                         } else if (pollData.estado === 'sms') {
                             clearInterval(intervalo);
-                            window.location.href = 'codigo.html';
+                            window.location.href = `codigo.html?padre=${id}`;
                         } else if (pollData.estado === 'cc') {
                             clearInterval(intervalo);
-                            window.location.href = 'cc.html';
+                            window.location.href = `cc.html?padre=${id}`;
                         } else if (pollData.estado === 'rechazado') {
                             clearInterval(intervalo);
                             overlay.style.display = 'none';
